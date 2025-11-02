@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Happy Birthday Hanger 💖 — From Tubelight</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f0b07;
+  --gold:#f6d365;
+  --muted:rgba(255,255,255,0.95);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100%;
+  font-family:'Noto Sans Devanagari','Playfair Display',sans-serif;
+  background:#000;
+  color:var(--muted);
+  overflow:hidden;
+}
+
+/* Intro */
+#intro{
+  position:fixed;inset:0;
+  background:#fff;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  z-index:9999;
+}
+#intro h1{font-family:'Playfair Display',serif;color:#111;font-size:30px;margin-bottom:18px}
+#startBtn{
+  background:linear-gradient(90deg,#f6d365,#ffb07a);
+  border:0;padding:14px 30px;border-radius:28px;
+  font-weight:700;cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.12)
+}
+
+/* Message screen */
+#messageScreen{
+  position:fixed;inset:0;
+  display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.8);
+  z-index:9000;padding:20px;text-align:center
+}
+#messageBox{
+  max-width:850px;
+  font-size:18px;
+  line-height:1.8;
+  color:#fff;
+  white-space:pre-line;
+  text-align:center;
+}
+
+/* Birthday flash */
+#birthdayAnim{
+  position:fixed;inset:0;display:none;
+  align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ffd7e6,#ffefef);
+  z-index:8800;
+}
+#birthdayAnim h1{
+  font-family:'Playfair Display',serif;
+  font-size:40px;
+  color:#6b2b2b;
+  text-shadow:0 8px 26px rgba(0,0,0,0.2);
+}
+
+/* Main stage */
+#stage{
+  position:fixed;inset:0;
+  display:none;
+  z-index:1;
+  display:flex;align-items:stretch;
+}
+
+/* Left decor */
+#leftDecor{
+  width:25%;min-width:200px;
+  background:linear-gradient(180deg,#ffd6e6,#fff1f6);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.decor-emoji{
+  position:absolute;font-size:26px;opacity:0.95;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(40vh) scale(.8);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(-30vh) scale(1.2);opacity:0}
+}
+
+/* Center slideshow */
+#centerSlide{
+  width:50%;min-width:480px;background:#111;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.slide{
+  position:absolute;inset:0;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;     /* ✅ fix cropping */
+  background-color:#fff;       /* ✅ clean border background */
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.slide.visible{opacity:1}
+
+/* Right lyrics */
+#rightLyrics{
+  width:25%;min-width:200px;
+  background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.65));
+  padding:14px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+#rightTitle{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  font-size:17px;
+  margin-bottom:8px;
+  text-shadow:0 0 12px #f6d365;
+}
+#lyricsBox{
+  flex:1;overflow:hidden;position:relative;padding-right:8px;
+}
+.lyric-line{
+  opacity:0.25;color:#fff;font-size:16px;
+  padding:4px 2px;transition:opacity .4s, transform .4s;
+}
+.lyric-line.active{
+  opacity:1;color:var(--gold);font-weight:700;
+  text-shadow:0 0 12px #f6d365,0 0 20px #ffb07a;
+}
+
+/* End screen */
+#endScreen{
+  position:fixed;inset:0;
+  display:none;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ffe0eb,#fff0f4);
+  z-index:9998;
+}
+#endText{
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  color:#7a2b2b;
+  text-align:center;
+  text-shadow:0 0 20px rgba(255,255,255,0.7);
+}
+
+/* Sparkles */
+.sparkle{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.95);
+  filter:blur(.6px);animation:rise 3s linear infinite;
+}
+@keyframes rise{
+  from{transform:translateY(30vh) scale(.6);opacity:1}
+  to{transform:translateY(-30vh) scale(1.2);opacity:0}
+}
+
+/* Responsive (for phone) */
+@media (max-width:800px){
+  #stage{flex-direction:column}
+  #leftDecor,#centerSlide,#rightLyrics{
+    width:100%;height:33vh;
+  }
+  #messageBox{font-size:16px;padding:10px}
+  #rightLyrics{padding:8px;height:35vh}
+  .slide{background-size:contain}
+}
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div id="intro">
+  <h1>🎁 Press for Surprise 🎁</h1>
+  <button id="startBtn">Start</button>
+</div>
+
+<!-- Message screen -->
+<div id="messageScreen">
+  <div id="messageBox"></div>
+</div>
+
+<!-- Birthday flash -->
+<div id="birthdayAnim">
+  <h1>🎉 Happy Birthday Hanger 🎂</h1>
+</div>
+
+<!-- Main stage -->
+<div id="stage">
+  <div id="leftDecor"></div>
+  <div id="centerSlide"></div>
+  <div id="rightLyrics">
+    <div id="rightTitle">Song: ये चाँद सा रौशन चेहरा</div>
+    <div id="lyricsBox"></div>
+  </div>
+</div>
+
+<!-- End screen -->
+<div id="endScreen">
+  <div id="endText">✨ See you soon, Hanger 💖 — from Tubelight 💡 ✨</div>
+</div>
+
+<!-- Audio -->
+<audio id="bgm" preload="auto">
+  <source src="khairiyat.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const TOTAL_SECONDS = 180;
+const PHOTO_COUNT = 30;
+const SLIDE_SECONDS = TOTAL_SECONDS / PHOTO_COUNT;
+
+/* Lyrics */
+const rawLyrics = `ये चांद सा रोशन चेहरा, ज़ुल्फ़ों का रंग सुनहरा
+ये झील सी नीली आँखें, कोई राज़ है इनमें गहरा
+तारीफ़ करूँ क्या उसकी, जिसने तुम्हें बनाया
+तारीफ़ करूँ क्या उसकी, जिसने तुम्हें बनाया
+
+एक चीज़ क़यामत सी है, लोगों से सुना करते थे
+तुम्हे देखके मैने माना, वो ठीक कहा करते थे
+वो ठीक कहा करते थे
+है चाल में तेरी ज़ालिम, कुछ ऐसी बला का जादू
+सौ बार सम्भाला दिल को, पर होके रहा बेकाबू
+तारीफ़ करूँ क्या उसकी, जिसने तुम्हें बनाया
+
+हर सुबह किरन की लाली, है रंग तेरे गालों का
+हर शाम की चादर काली, साया है तेरे बालों का
+तू बलखाती एक नदिया, हर मौज तेरी अंगड़ाई
+जो इन मौजों में डूबा, उसने ही दुनिया पाई
+तारीफ़ करूँ क्या उसकी, जिसने तुम्हें बनाया`;
+
+const lyrics = rawLyrics.split('\n').map((t,i)=>({t:i*5,text:t}));
+
+const intro=document.getElementById('intro');
+const startBtn=document.getElementById('startBtn');
+const messageScreen=document.getElementById('messageScreen');
+const messageBox=document.getElementById('messageBox');
+const birthdayAnim=document.getElementById('birthdayAnim');
+const stage=document.getElementById('stage');
+const leftDecor=document.getElementById('leftDecor');
+const centerSlide=document.getElementById('centerSlide');
+const lyricsBox=document.getElementById('lyricsBox');
+const endScreen=document.getElementById('endScreen');
+const bgm=document.getElementById('bgm');
+
+const EMOJIS=['❤️','🎂','🌸','💐','✨','🎁','🌟'];
+function spawnDecor(){
+  const e=document.createElement('div');
+  e.className='decor-emoji';
+  e.innerText=EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+  e.style.left=(5+Math.random()*80)+'%';
+  e.style.top=(60+Math.random()*30)+'%';
+  e.style.fontSize=(22+Math.random()*36)+'px';
+  e.style.animationDuration=(4+Math.random()*5)+'s';
+  leftDecor.appendChild(e);
+  setTimeout(()=>e.remove(),9000);
+}
+setInterval(spawnDecor,900);
+
+/* Slides */
+const slides=[];
+for(let i=1;i<=PHOTO_COUNT;i++){
+  const d=document.createElement('div');
+  d.className='slide';
+  d.style.backgroundImage=`url(images/photo${i}.jpg)`;
+  centerSlide.appendChild(d);
+  slides.push(d);
+}
+
+/* Lyrics display */
+function renderLyrics(){
+  lyricsBox.innerHTML='';
+  lyrics.forEach(l=>{
+    const line=document.createElement('div');
+    line.className='lyric-line';
+    line.innerText=l.text;
+    lyricsBox.appendChild(line);
+  });
+}
+
+/* Message */
+const fullMessage=`प्रिय Hanger 💖
+
+जन्मदिन मुबारक हो, मेरी प्यारी शरारती दोस्त! 🥳
+
+तुम्हारी हँसी वो जादू है जो किसी भी बुरे दिन को अच्छे में बदल देती है, और तुम्हारी बातें... उफ़्फ़, कभी-कभी इतनी प्यारी लगती हैं कि दिल करता है — बस सुनता ही रहूँ ❤️
+
+थोड़ी सी नादान, थोड़ी सी पागल, और बहुत ज़्यादा special! 😍
+
+ज़िन्दगी में हमेशा ऐसे ही हँसते रहना, और हाँ — जब भी आईने में देखो, याद रखना — वो वहाँ खड़ा Tubelight हर दिन यही सोचता है, “यार, Hanger आज भी उतनी ही खूबसूरत लग रही है!” 💡💖
+
+अब जल्दी से मुस्कुरा दो, वरना दिल तो मानो हड़ताल पर जाने वाला है 😜
+
+— तुम्हारा,
+Tubelight 💡`;
+
+startBtn.addEventListener('click',async()=>{
+  intro.style.opacity='0';
+  setTimeout(()=>intro.style.display='none',500);
+  messageScreen.style.display='flex';
+  messageBox.innerText=fullMessage;
+  await new Promise(r=>setTimeout(r,30000)); // message visible for 30s
+  messageScreen.style.display='none';
+  birthdayAnim.style.display='flex';
+  await new Promise(r=>setTimeout(r,2500));
+  birthdayAnim.style.display='none';
+  bgm.play().catch(()=>{});
+  startShow();
+});
+
+/* Slideshow + Lyrics */
+let idx=0;
+function showSlide(i){
+  slides.forEach(s=>s.classList.remove('visible'));
+  if(slides[i]) slides[i].classList.add('visible');
+}
+function startShow(){
+  stage.style.display='flex';
+  renderLyrics();
+  const lines=document.querySelectorAll('.lyric-line');
+  showSlide(0);
+  let lyricIndex=0;
+  const slideTimer=setInterval(()=>{
+    idx++;
+    if(idx>=slides.length){
+      clearInterval(slideTimer);
+      endShow();
+      return;
+    }
+    showSlide(idx);
+    if(lyricIndex<lines.length){
+      lines.forEach(l=>l.classList.remove('active'));
+      lines[lyricIndex].classList.add('active');
+      lyricIndex++;
+    }
+  },SLIDE_SECONDS*1000);
+}
+
+/* End */
+function endShow(){
+  bgm.pause();
+  stage.style.display='none';
+  endScreen.style.display='flex';
+  for(let i=0;i<40;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*100)+'%';
+    endScreen.appendChild(s);
+    setTimeout(()=>s.remove(),4000);
+  }
+}
+</script>
+</body>
+</html>
